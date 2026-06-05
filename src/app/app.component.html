@@ -1,0 +1,31 @@
+<div
+  class="min-h-screen bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 flex items-center justify-center p-6 font-sans">
+
+  <div
+    class="w-full max-w-xl bg-white/60 backdrop-blur-xl shadow-2xl rounded-3xl overflow-hidden border border-white/40">
+
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-purple-500 to-indigo-600 p-8 text-center relative overflow-hidden">
+      <!-- Decorative circles -->
+      <div class="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
+      <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
+
+      <h1 class="text-3xl font-extrabold text-white mb-2 drop-shadow-md tracking-tight">Lab: ToDo App</h1>
+      <p class="text-indigo-100 font-medium bg-black/10 inline-block px-4 py-1 rounded-full text-sm backdrop-blur-md">
+        {{ completedCount }} of {{ totalCount }} checked
+      </p>
+    </div>
+
+    <!-- Body -->
+    <div class="p-8">
+
+      <!-- Child 1: Add Todo Form -->
+      <app-todo-add (todoAdded)="addTodo($event)"></app-todo-add>
+
+      <!-- Child 2: Todo List -->
+      <app-todo-list [todos]="todos" (toggle)="toggleTodo($event)" (delete)="deleteTodo($event)"
+        (saveEdit)="saveEdit($event)"></app-todo-list>
+
+    </div>
+  </div>
+</div>
